@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pathophysiology Grade Search Engine</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #f4f6f8, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 650px;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-top: 8px solid #2f5d50;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2f5d50;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background: #fafafa;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2f5d50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #24463d;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f8f9fa;
+      border-left: 6px solid #6c757d;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #6c757d;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #eef2f1;
+      border-left: 5px solid #2f5d50;
+      white-space: pre-line;
+      font-style: italic;
+      color: #333;
+    }
+
+    .icon {
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>🧠 Pathophysiology Grade Search Engine</h2>
+  <div class="subtitle">Clinical Performance Tracker for Future RNs</div>
+
+  <select id="section">
+    <option value="">-- Select Section --</option>
+    <option value="2N">2N</option>
+    <option value="2O">2O</option>
+    <option value="2P">2P</option>
+    <option value="2Q">2Q</option>
+    <option value="2S">2S</option>
+  </select>
+
+  <input type="text" id="codename" placeholder="Enter Codename">
+
+  <button onclick="searchGrade()">🔍 Search Grade</button>
+
+  <div id="result" class="result" style="display:none;"></div>
+
+</div>
+
+<script>
+const students = [
+  {section:"2N", code:"112805", grade:90},
+  {section:"2N", code:"kyla", grade:91},
+  {section:"2N", code:"Tuting", grade:87},
+  {section:"2N", code:"GaryPaul", grade:91},
+  {section:"2N", code:"Brie", grade:88},
+  {section:"2N", code:"2628fRN!", grade:89},
+  {section:"2N", code:"Dynamite", grade:92},
+  {section:"2N", code:"Angina Pectoris", grade:92},
+  {section:"2N", code:"INTRACRANIAL PRESSURE", grade:92},
+  {section:"2N", code:"kelzz", grade:93},
+  {section:"2N", code:"Cutie Patotie", grade:91},
+  {section:"2N", code:"Airplane", grade:90},
+  {section:"2N", code:"RbC!", grade:89},
+  {section:"2N", code:"Zephaniah", grade:89},
+  {section:"2N", code:"dada", grade:90},
+  {section:"2N", code:"loveriel", grade:87},
+  {section:"2N", code:"Tottol-bakol", grade:91},
+  {section:"2N", code:"strawberry", grade:89},
+  {section:"2N", code:"Ms.Minchiningning**", grade:90},
+  {section:"2N", code:"EYA", grade:89},
+  {section:"2N", code:"mary grace piattos", grade:88},
+  {section:"2N", code:"pink.xoxo", grade:91},
+  {section:"2N", code:"lizzy", grade:92},
+  {section:"2N", code:"Robin love Bato", grade:92},
+  {section:"2N", code:"Codex08", grade:90},
+  {section:"2N", code:"Prince", grade:88},
+  {section:"2N", code:"Endocrine", grade:88},
+  {section:"2N", code:"jungkook", grade:88},
+  {section:"2N", code:"Carpe Diem", grade:89},
+  {section:"2N", code:"Nicole C.", grade:90},
+
+  {section:"2O", code:"CyAD", grade:88},
+  {section:"2O", code:"P413", grade:90},
+  {section:"2O", code:"dreamaeii", grade:92},
+  {section:"2O", code:"Elias", grade:88},
+  {section:"2O", code:"icedmatchaa", grade:89},
+  {section:"2O", code:"cally", grade:90},
+  {section:"2O", code:"Tachycardia Moments", grade:91},
+  {section:"2O", code:"Quench", grade:89},
+  {section:"2O", code:"Philippians4:13", grade:89},
+  {section:"2O", code:"Robin hindi pinili kaya ayaw masigawan", grade:88},
+  {section:"2O", code:"Baby Ama", grade:88},
+  {section:"2O", code:"itchabo", grade:87},
+  {section:"2O", code:"AKP", grade:88},
+  {section:"2O", code:"Chillimanci", grade:91},
+  {section:"2O", code:"Maribeth", grade:90},
+  {section:"2O", code:"starwberry", grade:89},
+  {section:"2O", code:"sky", grade:90},
+  {section:"2O", code:"dracunculus medinensis", grade:89},
+  {section:"2O", code:"Rhaenyra", grade:89},
+  {section:"2O", code:"Mori Buntarou", grade:91},
+  {section:"2O", code:"Summer", grade:91},
+  {section:"2O", code:"Nocturne", grade:91},
+  {section:"2O", code:"popol and kupa", grade:90},
+  {section:"2O", code:"Vici", grade:92},
+  {section:"2O", code:"Mariah", grade:90},
+  {section:"2O", code:"tralalelo tralala", grade:92},
+  {section:"2O", code:"RIEMAT", grade:88},
+  {section:"2O", code:"pancytopenia", grade:91},
+  {section:"2O", code:"THEA", grade:88},
+  {section:"2O", code:"Zari", grade:91},
+  {section:"2O", code:"Susay", grade:90},
+  {section:"2O", code:"Acetylcholine", grade:91},
+
+  {section:"2P", code:"Matchakettt", grade:89},
+  {section:"2P", code:"Larotch", grade:89},
+  {section:"2P", code:"7/11chucki<3", grade:94},
+  {section:"2P", code:"Tammy", grade:89},
+  {section:"2P", code:"Kami", grade:89},
+  {section:"2P", code:"elias MAX", grade:91},
+  {section:"2P", code:"Ajuy", grade:88},
+  {section:"2P", code:"MAX", grade:91},
+  {section:"2P", code:"Chiramz", grade:91},
+  {section:"2P", code:"SterileSoul", grade:92},
+  {section:"2P", code:"Jumbo rat", grade:92},
+  {section:"2P", code:"Asthma", grade:87},
+  {section:"2P", code:"Dhenzie", grade:88},
+  {section:"2P", code:"lolowiz", grade:88},
+  {section:"2P", code:"Katie", grade:88},
+  {section:"2P", code:"pneumonoultramicroscopicsilicovolcanoconiosis", grade:91},
+  {section:"2P", code:"to live the hope of it all", grade:87},
+  {section:"2P", code:"Moon", grade:89},
+  {section:"2P", code:"NYX's", grade:85},
+  {section:"2P", code:"JAundice", grade:90},
+  {section:"2P", code:"10968", grade:89},
+  {section:"2P", code:"Mooncovey", grade:90},
+  {section:"2P", code:"Heartwhisper", grade:89},
+  {section:"2P", code:"Gel", grade:89},
+  {section:"2P", code:"Pau14", grade:89},
+  {section:"2P", code:"Iska", grade:87},
+  {section:"2P", code:"xy-xy", grade:92},
+  {section:"2P", code:"Butterflyrn", grade:91},
+  {section:"2P", code:"cutiepie", grade:90},
+  {section:"2P", code:"Don Mac Kenly", grade:90},
+  {section:"2P", code:"Ashley", grade:87},
+  {section:"2P", code:"Princess", grade:86},
+  {section:"2P", code:"Dhana", grade:91},
+
+  {section:"2Q", code:"Hygeia", grade:91},
+  {section:"2Q", code:"LabaRN2028Godbless", grade:87},
+  {section:"2Q", code:"Lim", grade:89},
+  {section:"2Q", code:"kismet", grade:92},
+  {section:"2Q", code:"Memento vivere.", grade:90},
+  {section:"2Q", code:"cheesecake", grade:89},
+  {section:"2Q", code:"Banang", grade:87},
+  {section:"2Q", code:"Isaiah 12:2", grade:88},
+  {section:"2Q", code:"Scorpio.29", grade:89},
+  {section:"2Q", code:"DOWNY MAPANGANIB", grade:87},
+  {section:"2Q", code:"naning", grade:87},
+  {section:"2Q", code:"Capybara", grade:88},
+  {section:"2Q", code:"poganda", grade:93},
+  {section:"2Q", code:"Aki", grade:88},
+  {section:"2Q", code:"Mc Jaz", grade:88},
+  {section:"2Q", code:"shiboli", grade:85},
+  {section:"2Q", code:"OOOTTAFVGVAH", grade:91},
+  {section:"2Q", code:"pasado na?", grade:88},
+  {section:"2Q", code:"Anzen pogi", grade:90},
+  {section:"2Q", code:"Xylm", grade:87},
+  {section:"2Q", code:"DUCHESS", grade:92},
+  {section:"2Q", code:"mighty eagle", grade:91},
+  {section:"2Q", code:"Luna", grade:89},
+  {section:"2Q", code:"Chichichibi", grade:92},
+  {section:"2Q", code:"lala", grade:85},
+  {section:"2Q", code:"YourfutureRN", grade:90},
+  {section:"2Q", code:"Alyannah", grade:87},
+  {section:"2Q", code:"Shaina", grade:90},
+
+  {section:"2S", code:"MELISSA", grade:85},
+  {section:"2S", code:"Nico Robin", grade:89},
+  {section:"2S", code:"Saxi", grade:89},
+  {section:"2S", code:"moana", grade:88},
+  {section:"2S", code:"akiexie", grade:89},
+  {section:"2S", code:"Ysabelle", grade:88},
+  {section:"2S", code:"Rigor", grade:86},
+  {section:"2S", code:"ayescandyy", grade:89},
+  {section:"2S", code:"jinju", grade:88},
+  {section:"2S", code:"Icezyl Winter Frost", grade:91},
+  {section:"2S", code:"msc", grade:91},
+  {section:"2S", code:"Sky", grade:88},
+  {section:"2S", code:"134340", grade:93},
+  {section:"2S", code:"MAF", grade:87},
+  {section:"2S", code:"Moon", grade:88},
+  {section:"2S", code:"Eirlyss", grade:89},
+  {section:"2S", code:"tenten", grade:86},
+  {section:"2S", code:"Adamus", grade:87},
+  {section:"2S", code:"NightPulse", grade:89},
+  {section:"2S", code:"16°C", grade:89},
+  {section:"2S", code:"SIOPAO", grade:91},
+  {section:"2S", code:"Valentina", grade:89},
+  {section:"2S", code:"Kat", grade:93},
+  {section:"2S", code:"Yagitt", grade:89},
+  {section:"2S", code:"Pogi ako lang", grade:88},
+  {section:"2S", code:"Lucky me", grade:88},
+  {section:"2S", code:"Kulot_bungs", grade:91},
+  {section:"2S", code:"BABYJEAN", grade:90},
+  {section:"2S", code:"kitty", grade:93},
+  {section:"2S", code:"Alyza", grade:88},
+  {section:"2S", code:"Hannah", grade:89},
+  {section:"2S", code:"Angelica", grade:86},
+  {section:"2S", code:"Genelye", grade:90},
+  {section:"2S", code:"Alexa", grade:91},
+  {section:"2S", code:"Arby", grade:90}
+];
+
+function searchGrade() {
+  const section = document.getElementById("section").value;
+  const code = document.getElementById("codename").value.trim();
+  const result = document.getElementById("result");
+
+  if (!section || !code) {
+    result.style.display = "block";
+    result.innerHTML = "Please complete input fields.";
+    return;
+  }
+
+  const found = students.find(
+    s => s.section === section && s.code.toLowerCase() === code.toLowerCase()
+  );
+
+  if (found) {
+    result.style.display = "block";
+    result.innerHTML = `
+      <div class="badge">Pathophysiology Record</div>
+      <b>Section:</b> ${found.section}<br>
+      <b>Codename:</b> ${found.code}<br>
+      <b>Grade:</b> ${found.grade}<br>
+
+      <div class="message">
+Nursing is tough, but so are you,
+Step by step, you’ll make it through.
+Even slow days still make you grow,
+Just keep going, don’t stop the flow.
+
+I’m rooting for you, this much is true,
+God bless, RN of the future—keep pushing through.
+Your dream is closer than you see,
+Just keep believing—you’re meant to be.
+
+– Ma’am Cristhel
+      </div>
+    `;
+  } else {
+    result.style.display = "block";
+    result.innerHTML = "No record found.";
+  }
+}
+</script>
+
+</body>
+</html>
